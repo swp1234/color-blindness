@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-blindness-v5-storycard';
+const CACHE_NAME = 'color-blindness-v5-storycard-bridge225';
 const ASSETS = [
   './',
   'index.html',
