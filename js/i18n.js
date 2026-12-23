@@ -53,10 +53,6 @@ class I18n {
         const ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.content = seoUrl;
 
-        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
-            const hreflang = link.getAttribute('hreflang');
-            link.href = this.getSeoHref(hreflang === 'x-default' ? 'x-default' : hreflang);
-        });
 
         if (updateHistory) {
             const nextUrl = new URL(window.location.href);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-blindness-v11-friend-duel';
+const CACHE_NAME = 'color-blindness-v12-friend-duel';
 const ASSETS = [
   './',
   'index.html',
