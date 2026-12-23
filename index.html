@@ -232,9 +232,9 @@
                 <p class="start-desc" data-i18n="start.desc">The grid gets bigger and color differences get smaller. How far can you go?</p>
 
                 <div class="start-meta">
-                    <span data-i18n="start.meta1">&#127912; 25 Levels</span>
-                    <span data-i18n="start.meta2">&#9829;&#65039; 3 Lives</span>
-                    <span data-i18n="start.meta3">&#9201;&#65039; 10s Timer</span>
+                    <span data-i18n="start.meta1">🎨 25 Levels</span>
+                    <span data-i18n="start.meta2">❤️ 3 Lives</span>
+                    <span data-i18n="start.meta3">⏱️ 10s Timer</span>
                 </div>
 
                 <div class="start-preview">
@@ -247,8 +247,13 @@
                     <p class="preview-hint" data-i18n="start.previewHint">Can you spot the different one?</p>
                 </div>
 
+                <div class="duel-card" id="duel-invite" hidden>
+                    <p class="duel-label" data-i18n="duel.inviteTitle">A friend challenged you</p>
+                    <p class="duel-score"><strong id="duel-invite-score">0</strong><span>/100</span></p>
+                    <p class="duel-note" data-i18n="duel.inviteText">Your first round uses the same color boards your friend had.</p>
+                </div>
                 <button id="btn-start" class="btn-start btn-pulse" data-i18n="start.button">Start Test</button>
-                <p class="trust-boundary-note" data-i18n="start.disclaimer">Educational color perception assessment based on chromatic JND discrimination. Not a medical ophthalmic diagnostic.</p>
+                <p class="trust-boundary-note" data-i18n="start.disclaimer">This test is designed for personal awareness and educational assessment. It is not an ophthalmic medical diagnosis. If you suspect clinical color vision deficiency (such as protanopia, deuteranopia, or tritanopia), consult a certified optometrist or ophthalmologist.</p>
             </div>
         </div>
 
@@ -314,11 +319,22 @@
 
                 <div class="result-grade" id="result-grade"></div>
 
+                <div class="duel-card" id="duel-match" hidden>
+                    <p class="duel-label" data-i18n="duel.matchTitle">You and your friend</p>
+                    <div class="duel-row"><p class="duel-score"><strong id="duel-you">0</strong><span data-i18n="duel.you">You</span></p><p class="duel-score"><strong id="duel-friend">0</strong><span data-i18n="duel.friend">Friend</span></p></div>
+                    <p class="duel-note" id="duel-text"></p>
+                </div>
+                <div class="duel-card">
+                    <p class="duel-label" data-i18n="duel.sendTitle">Challenge a friend</p>
+                    <p class="duel-note" data-i18n="duel.sendText">Your friend sees your score and starts on the same color boards you had.</p>
+                    <button id="btn-duel" class="btn-start" type="button" data-i18n="duel.sendBtn">Send the challenge</button>
+                </div>
+
                 <div class="next-step-card" id="next-step-card" style="margin: 20px 0 16px; padding: 20px 16px; border-radius: 16px; background: linear-gradient(135deg, rgba(0, 206, 201, 0.12), rgba(108, 92, 231, 0.08)); border: 1px solid rgba(0, 206, 201, 0.28); text-align: center;">
                     <p class="next-step-label" id="next-step-label" data-i18n="nextStep.label" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #00cec9; font-weight: 700; margin-bottom: 6px;">Recommended Next Step</p>
                     <h3 class="next-step-title" id="next-step-title" data-i18n="nextStep.highTitle" style="font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px;">Explore Sensory &amp; Environmental Sensitivity</h3>
                     <p class="next-step-desc" id="next-step-desc" data-i18n="nextStep.highDesc" style="font-size: 13px; line-height: 1.5; color: #a0a0b8; margin-bottom: 14px;">See where you fall on the HSP sensory sensitivity scale.</p>
-                    <a href="/hsp-test/" class="next-step-cta btn-start" id="next-step-cta" data-related-route="/hsp-test/" data-i18n="nextStep.highCta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; touch-action: manipulation; padding: 12px 24px; text-decoration: none; font-size: 14px; font-weight: 700; border-radius: 12px; background: linear-gradient(135deg, #00cec9, #0984e3); color: #fff; box-shadow: 0 4px 15px rgba(0, 206, 201, 0.3);">Take HSP Test &rarr;</a>
+                    <a href="/hsp-test/" class="next-step-cta btn-start" id="next-step-cta" data-related-route="/hsp-test/" data-i18n="nextStep.highCta" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; touch-action: manipulation; padding: 12px 24px; text-decoration: none; font-size: 14px; font-weight: 700; border-radius: 12px; background: linear-gradient(135deg, #00cec9, #0984e3); color: #fff; box-shadow: 0 4px 15px rgba(0, 206, 201, 0.3);">Take HSP Test →</a>
                 </div>
 
                 <div class="share-section">
@@ -386,20 +402,20 @@
 
                 <h2 class="about-section-heading" data-i18n="guide.faqTitle">Frequently Asked Questions</h2>
                 <div class="about-faq-item">
-                    <strong class="about-faq-q" data-i18n="guide.faq1Q">Q: Can a digital screen accurately diagnose color blindness?</strong>
-                    <p class="about-faq-a" data-i18n="guide.faq1A">A: Screens vary in panel gamut (sRGB, DCI-P3), brightness, and viewing angle. While digital tests provide a reliable comparative measure of chromatic discrimination speed, formal clinical diagnoses require physical Ishihara or Hardy-Rand-Rittler pseudoisochromatic plates under standardized illumination.</p>
+                    <strong class="about-faq-q" data-i18n="guide.faq1Q">Can a digital screen accurately diagnose color blindness?</strong>
+                    <p class="about-faq-a" data-i18n="guide.faq1A">Screens vary in panel gamut (sRGB, DCI-P3), brightness, and viewing angle. While digital tests provide a reliable comparative measure of chromatic discrimination speed, formal clinical diagnoses require physical Ishihara or Hardy-Rand-Rittler pseudoisochromatic plates under standardized illumination.</p>
                 </div>
                 <div class="about-faq-item">
-                    <strong class="about-faq-q" data-i18n="guide.faq2Q">Q: What are the most common color vision deficiencies?</strong>
-                    <p class="about-faq-a" data-i18n="guide.faq2A">A: Red-green color deficiencies are the most prevalent, including Deuteranomaly (partial green cone sensitivity, affecting ~5% of biological males) and Protanomaly (reduced red cone sensitivity, ~1%). Tritan (blue-yellow) defects and Achromatopsia (total monochromacy) are rare.</p>
+                    <strong class="about-faq-q" data-i18n="guide.faq2Q">What are the most common color vision deficiencies?</strong>
+                    <p class="about-faq-a" data-i18n="guide.faq2A">Red-green color deficiencies are the most prevalent, including Deuteranomaly (partial green cone sensitivity, affecting ~5% of biological males) and Protanomaly (reduced red cone sensitivity, ~1%). Tritan (blue-yellow) defects and Achromatopsia (total monochromacy) are rare.</p>
                 </div>
                 <div class="about-faq-item">
-                    <strong class="about-faq-q" data-i18n="guide.faq3Q">Q: How does this test differ from Ishihara plates?</strong>
-                    <p class="about-faq-a" data-i18n="guide.faq3A">A: Ishihara plates use dot confusion patterns specifically designed to detect congenital red-green defects. This test measures chromatic contrast sensitivity and Weber-Fechner just-noticeable differences across varying hue saturations.</p>
+                    <strong class="about-faq-q" data-i18n="guide.faq3Q">How does this test differ from Ishihara plates?</strong>
+                    <p class="about-faq-a" data-i18n="guide.faq3A">Ishihara plates use dot confusion patterns specifically designed to detect congenital red-green defects. This test measures chromatic contrast sensitivity and Weber-Fechner just-noticeable differences across varying hue saturations.</p>
                 </div>
                 <div class="about-faq-item">
-                    <strong class="about-faq-q" data-i18n="guide.faq4Q">Q: Does display brightness and ambient light affect my score?</strong>
-                    <p class="about-faq-a" data-i18n="guide.faq4A">A: Yes. Glare, low screen brightness, blue-light reduction filters (e.g., Night Shift), or non-calibrated displays can alter chromatic contrast. For optimal results, test in an evenly lit environment with filters disabled.</p>
+                    <strong class="about-faq-q" data-i18n="guide.faq4Q">Does display brightness and ambient light affect my score?</strong>
+                    <p class="about-faq-a" data-i18n="guide.faq4A">Yes. Glare, low screen brightness, blue-light reduction filters (e.g., Night Shift), or non-calibrated displays can alter chromatic contrast. For optimal results, test in an evenly lit environment with filters disabled.</p>
                 </div>
 
                 <h2 class="about-section-heading" data-i18n="guide.referencesTitle">References &amp; Empirical Frameworks</h2>

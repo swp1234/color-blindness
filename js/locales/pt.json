@@ -36,32 +36,32 @@
     "retry": "Tentar novamente",
     "grade": {
       "legendary": {
-        "title": "Visão lendária!",
-        "desc": "exceptional!"
+        "title": "Quase até o fim!",
+        "desc": "Você encontrou diferenças de cor muito pequenas."
       },
       "excellent": {
-        "title": "Visão excelente!",
-        "desc": "Percepção excepcional!"
+        "title": "Que olho bom!",
+        "desc": "Você continuou acertando quando a diferença já era pequena."
       },
       "great": {
-        "title": "Ótima visão!",
-        "desc": "Acima da média."
+        "title": "Jogou bem!",
+        "desc": "Você chegou aos tabuleiros difíceis."
       },
       "good": {
-        "title": "Boa visão",
-        "desc": "Percepção normal."
+        "title": "Bom começo",
+        "desc": "Você chegou até onde a diferença começa a diminuir."
       },
       "average": {
-        "title": "Visão média",
-        "desc": "Sensibilidade média."
+        "title": "Quase lá",
+        "desc": "Mais uma partida e você pega o jeito."
       },
       "developing": {
-        "title": "Visão em desenvolvimento",
-        "desc": "Continue praticando!"
+        "title": "Tentar de novo?",
+        "desc": "Aumente o brilho da tela e olhe com calma."
       }
     },
     "gradeDetail": {
-      "top": "Você está no topo!",
+      "top": "É uma pontuação alta!",
       "level": "Nível alcançado",
       "outOf": "de",
       "accuracy": "Precisão"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Exercícios clássicos sobre contraste cromático e percepção relativa.",
     "readPill": "Ver livro ↗",
     "disclosure": "Curadoria educativa sobre percepção visual. Links adaptados por região (dopabrain-20)."
+  },
+  "duel": {
+    "inviteTitle": "Você recebeu um desafio",
+    "inviteText": "Sua primeira partida usa os mesmos tabuleiros de cor de quem desafiou você.",
+    "matchTitle": "Sua pontuação e a do rival",
+    "you": "Você",
+    "friend": "Rival",
+    "win": "Você venceu! Mande o desafio de volta.",
+    "tie": "Empate. Quem vai passar à frente?",
+    "lose": "Seu rival está na frente. A próxima partida traz tabuleiros novos.",
+    "sendTitle": "Desafie alguém",
+    "sendText": "A pessoa vê sua pontuação e começa com os mesmos tabuleiros de cor que você.",
+    "sendBtn": "Enviar desafio"
   }
 }

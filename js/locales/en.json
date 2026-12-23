@@ -36,32 +36,32 @@
     "retry": "Try Again",
     "grade": {
       "legendary": {
-        "title": "Legendary Color Vision!",
-        "desc": "Exceptional color perception! You can spot minimal chromatic differences."
+        "title": "Almost to the end!",
+        "desc": "You spotted very small color differences."
       },
       "excellent": {
-        "title": "Excellent Color Vision!",
-        "desc": "Your color perception is outstanding!"
+        "title": "Sharp eye!",
+        "desc": "You kept finding the odd tile after the differences got small."
       },
       "great": {
-        "title": "Great Color Vision!",
-        "desc": "Above average color sensitivity."
+        "title": "Well played!",
+        "desc": "You reached the hard boards."
       },
       "good": {
-        "title": "Good Color Vision",
-        "desc": "Your color perception is normal."
+        "title": "Good start",
+        "desc": "You got to where the differences begin to shrink."
       },
       "average": {
-        "title": "Average Color Vision",
-        "desc": "Your color sensitivity is average."
+        "title": "Nearly there",
+        "desc": "One more round and you will get the hang of it."
       },
       "developing": {
-        "title": "Developing Color Vision",
-        "desc": "Keep practicing!"
+        "title": "Try again?",
+        "desc": "Turn up your screen brightness and take your time."
       }
     },
     "gradeDetail": {
-      "top": "You are in the top tier!",
+      "top": "That is a high score!",
       "level": "You reached level",
       "outOf": "out of",
       "accuracy": "Accuracy"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Classic visual exercises on chromatic contrast and relative hue.",
     "readPill": "View Book ↗",
     "disclosure": "Curated visual perception reading. Links adapt by region (dopabrain-20)."
+  },
+  "duel": {
+    "inviteTitle": "A friend challenged you",
+    "inviteText": "Your first round uses the same color boards your friend had.",
+    "matchTitle": "You and your friend",
+    "you": "You",
+    "friend": "Friend",
+    "win": "You won! Send the challenge back.",
+    "tie": "It is a tie. Who will pull ahead?",
+    "lose": "Your friend is ahead. The next round brings new boards.",
+    "sendTitle": "Challenge a friend",
+    "sendText": "Your friend sees your score and starts on the same color boards you had.",
+    "sendBtn": "Send the challenge"
   }
 }

@@ -36,32 +36,32 @@
     "retry": "Reintentar",
     "grade": {
       "legendary": {
-        "title": "¡Visión legendaria!",
-        "desc": "¡Sensibilidad exceptional!"
+        "title": "¡Casi hasta el final!",
+        "desc": "Encontraste diferencias de color muy pequeñas."
       },
       "excellent": {
-        "title": "¡Visión excelente!",
-        "desc": "¡Percepción sobresaliente!"
+        "title": "¡Qué buen ojo!",
+        "desc": "Seguiste acertando cuando la diferencia ya era pequeña."
       },
       "great": {
-        "title": "¡Muy buena visión!",
-        "desc": "Por encima del promedio."
+        "title": "¡Bien jugado!",
+        "desc": "Llegaste a los tableros difíciles."
       },
       "good": {
-        "title": "Buena visión",
-        "desc": "Percepción normal."
+        "title": "Buen comienzo",
+        "desc": "Llegaste a donde la diferencia empieza a reducirse."
       },
       "average": {
-        "title": "Visión promedio",
-        "desc": "Sensibilidad promedio."
+        "title": "Ya casi",
+        "desc": "Con otra partida le tomarás el truco."
       },
       "developing": {
-        "title": "Visión en desarrollo",
-        "desc": "¡Sigue practicando!"
+        "title": "¿Otra vez?",
+        "desc": "Sube el brillo de la pantalla y míralo con calma."
       }
     },
     "gradeDetail": {
-      "top": "¡Estás en el nivel superior!",
+      "top": "¡Es una puntuación alta!",
       "level": "Nivel alcanzado",
       "outOf": "de",
       "accuracy": "Precisión"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Ejercicios visuales clásicos sobre contraste cromático y tono relativo.",
     "readPill": "Ver libro ↗",
     "disclosure": "Lecturas seleccionadas sobre percepción visual. Enlaces adaptados por región."
+  },
+  "duel": {
+    "inviteTitle": "Te han retado",
+    "inviteText": "Tu primera partida usa los mismos tableros de color que tuvo la otra persona.",
+    "matchTitle": "Tu puntuación y la suya",
+    "you": "Tú",
+    "friend": "Rival",
+    "win": "¡Has ganado! Devuélvele el reto.",
+    "tie": "Empate. ¿Quién se pondrá por delante?",
+    "lose": "Va por delante. En la próxima partida habrá tableros nuevos.",
+    "sendTitle": "Reta a alguien",
+    "sendText": "Verá tu puntuación y empezará con los mismos tableros de color que tú.",
+    "sendBtn": "Enviar el reto"
   }
 }

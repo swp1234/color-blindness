@@ -36,32 +36,32 @@
     "retry": "Tekrar Dene",
     "grade": {
       "legendary": {
-        "title": "Efsanevi Renk Görüşü!",
-        "desc": "En üst %1!"
+        "title": "Neredeyse sonuna kadar!",
+        "desc": "Çok küçük renk farklarını buldun."
       },
       "excellent": {
-        "title": "Mükemmel Renk Görüşü!",
-        "desc": "Olağanüstü algı!"
+        "title": "Keskin göz!",
+        "desc": "Fark küçüldükten sonra da bulmaya devam ettin."
       },
       "great": {
-        "title": "Harika Renk Görüşü!",
-        "desc": "Ortalamanın üzerinde."
+        "title": "İyi oynadın!",
+        "desc": "Zor tahtalara ulaştın."
       },
       "good": {
-        "title": "İyi Renk Görüşü",
-        "desc": "Normal algı."
+        "title": "İyi başlangıç",
+        "desc": "Farkın küçülmeye başladığı seviyeye geldin."
       },
       "average": {
-        "title": "Ortalama Renk Görüşü",
-        "desc": "Ortalama hassasiyet."
+        "title": "Az kaldı",
+        "desc": "Bir kez daha oynayınca alışırsın."
       },
       "developing": {
-        "title": "Gelişen Renk Görüşü",
-        "desc": "Pratik yapmaya devam et!"
+        "title": "Tekrar dener misin?",
+        "desc": "Ekran parlaklığını artır ve acele etme."
       }
     },
     "gradeDetail": {
-      "top": "En üst seviyedesiniz!",
+      "top": "Bu yüksek bir puan!",
       "level": "Ulaşılan seviye",
       "outOf": "/",
       "accuracy": "Doğruluk"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Kromatik kontrast ve göreceli ton üzerine klasik görsel alıştırmalar.",
     "readPill": "Kitaba Bak ↗",
     "disclosure": "Görsel algı eğitimi için seçilmiş kaynaklar. Bağlantılar bölgeye göre uyarlanır."
+  },
+  "duel": {
+    "inviteTitle": "Arkadaşın sana meydan okudu",
+    "inviteText": "İlk oyunun arkadaşınla aynı renk tahtalarıyla başlar.",
+    "matchTitle": "Sen ve arkadaşın",
+    "you": "Sen",
+    "friend": "Arkadaşın",
+    "win": "Kazandın! Meydan okumayı geri gönder.",
+    "tie": "Berabere. Kim öne geçecek?",
+    "lose": "Arkadaşın önde. Sonraki oyunda yeni tahtalar gelir.",
+    "sendTitle": "Arkadaşına meydan oku",
+    "sendText": "Arkadaşın puanını görür ve seninle aynı renk tahtalarıyla başlar.",
+    "sendBtn": "Meydan okumayı gönder"
   }
 }

@@ -36,32 +36,32 @@
     "retry": "Réessayer",
     "grade": {
       "legendary": {
-        "title": "Vision légendaire !",
-        "desc": "exceptional !"
+        "title": "Presque au bout !",
+        "desc": "Vous avez repéré des écarts de couleur très faibles."
       },
       "excellent": {
-        "title": "Vision excellente !",
-        "desc": "Exceptionnelle !"
+        "title": "Quel œil !",
+        "desc": "Vous trouviez encore la case quand l’écart était devenu faible."
       },
       "great": {
-        "title": "Très bonne vision !",
-        "desc": "Au-dessus de la moyenne."
+        "title": "Bien joué !",
+        "desc": "Vous avez atteint les grilles difficiles."
       },
       "good": {
-        "title": "Bonne vision",
-        "desc": "Perception normale."
+        "title": "Bon début",
+        "desc": "Vous avez atteint le niveau où l’écart commence à diminuer."
       },
       "average": {
-        "title": "Vision moyenne",
-        "desc": "Sensibilité moyenne."
+        "title": "Presque",
+        "desc": "Encore une partie et vous aurez le coup d’œil."
       },
       "developing": {
-        "title": "Vision en développement",
-        "desc": "Continuez !"
+        "title": "On réessaie ?",
+        "desc": "Augmentez la luminosité et prenez votre temps."
       }
     },
     "gradeDetail": {
-      "top": "Vous êtes au sommet !",
+      "top": "C’est un score élevé !",
       "level": "Niveau atteint",
       "outOf": "sur",
       "accuracy": "Précision"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Exercices visuels de référence sur le contraste et la relativité des teintes.",
     "readPill": "Voir le livre ↗",
     "disclosure": "Sélection éditoriale dédiée à la perception visuelle. Liens adaptés selon votre région."
+  },
+  "duel": {
+    "inviteTitle": "On vous lance un défi",
+    "inviteText": "Votre première partie reprend exactement les mêmes grilles de couleurs.",
+    "matchTitle": "Votre score et le sien",
+    "you": "Vous",
+    "friend": "Adversaire",
+    "win": "Gagné ! Renvoyez le défi.",
+    "tie": "Égalité. Qui prendra l’avantage ?",
+    "lose": "L’autre score est devant. La prochaine partie aura de nouvelles grilles.",
+    "sendTitle": "Lancer un défi",
+    "sendText": "La personne voit votre score et commence avec les mêmes grilles de couleurs que vous.",
+    "sendBtn": "Envoyer le défi"
   }
 }

@@ -36,32 +36,32 @@
     "retry": "Coba Lagi",
     "grade": {
       "legendary": {
-        "title": "Penglihatan Legendaris!",
-        "desc": "exceptional!"
+        "title": "Hampir sampai akhir!",
+        "desc": "Kamu menemukan perbedaan warna yang sangat kecil."
       },
       "excellent": {
-        "title": "Penglihatan Luar Biasa!",
-        "desc": "Persepsi luar biasa!"
+        "title": "Mata yang jeli!",
+        "desc": "Kamu tetap menemukannya saat perbedaannya sudah kecil."
       },
       "great": {
-        "title": "Penglihatan Hebat!",
-        "desc": "Di atas rata-rata."
+        "title": "Main yang bagus!",
+        "desc": "Kamu sampai di papan yang sulit."
       },
       "good": {
-        "title": "Penglihatan Baik",
-        "desc": "Persepsi normal."
+        "title": "Awal yang bagus",
+        "desc": "Kamu sampai di level saat perbedaan warna mulai mengecil."
       },
       "average": {
-        "title": "Penglihatan Rata-rata",
-        "desc": "Sensitivitas rata-rata."
+        "title": "Sedikit lagi",
+        "desc": "Main sekali lagi dan kamu akan terbiasa."
       },
       "developing": {
-        "title": "Penglihatan Berkembang",
-        "desc": "Terus berlatih!"
+        "title": "Coba lagi?",
+        "desc": "Terangkan layar dan lihat pelan-pelan."
       }
     },
     "gradeDetail": {
-      "top": "Anda di level teratas!",
+      "top": "Ini skor tinggi!",
       "level": "Level tercapai",
       "outOf": "dari",
       "accuracy": "Akurasi"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Latihan visual klasik mengenai kontras kromatik dan rona relatif.",
     "readPill": "Lihat Buku ↗",
     "disclosure": "Bacaan terkurasi untuk edukasi persepsi warna. Tautan menyesuaikan wilayah (dopabrain-20)."
+  },
+  "duel": {
+    "inviteTitle": "Teman menantangmu",
+    "inviteText": "Permainan pertama memakai papan warna yang sama dengan temanmu.",
+    "matchTitle": "Kamu dan temanmu",
+    "you": "Kamu",
+    "friend": "Teman",
+    "win": "Kamu menang! Kirim balik tantangannya.",
+    "tie": "Seri. Siapa yang akan unggul?",
+    "lose": "Temanmu unggul. Permainan berikutnya memakai papan baru.",
+    "sendTitle": "Tantang teman",
+    "sendText": "Temanmu melihat skormu dan mulai dengan papan warna yang sama.",
+    "sendBtn": "Kirim tantangan"
   }
 }

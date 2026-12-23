@@ -758,3 +758,16 @@ body {
 [data-theme="light"] .curated-item {
     background: #fff;
 }
+
+/* === Friend duel === */
+.duel-card { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 0 20px; padding: 20px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-align: center; }
+.duel-card[hidden] { display: none; }
+.duel-label { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.duel-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text); }
+.duel-row { display: flex; justify-content: center; gap: 40px; }
+.duel-score { margin: 0; font-size: 14px; color: var(--text); }
+.duel-score strong { display: block; font-size: 40px; line-height: 1.1; }
+#duel-invite .duel-score strong { display: inline; }
+.duel-card .btn-start { width: 100%; min-height: 48px; margin: 0; }
+/* Opened from a friend's link: the example tiles give way so the start button stays in view. */
+.start-container:has(#duel-invite:not([hidden])) .start-preview { display: none; }

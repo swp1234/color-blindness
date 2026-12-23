@@ -49,6 +49,27 @@ let state = {
     differentIndex: -1,
 };
 
+// === Friend duel: a link carries only the sender's score and the number that sets the boards. ===
+const DUEL = (() => {
+    const m = /^(\d{1,3})-([0-9a-z]{1,7})$/.exec(new URLSearchParams(window.location.search).get('duel') || '');
+    return m && Number(m[1]) <= 100 ? { score: Number(m[1]), seed: parseInt(m[2], 36) >>> 0 } : null;
+})();
+let boardSeed = 0;
+let roundsPlayed = 0;
+let random = Math.random;
+// mulberry32: the same seed gives the same boards on every device.
+function seededRandom(seed) {
+    return () => {
+        seed = (seed + 0x6D2B79F5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+function track(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+}
+
 // === DOM References ===
 const $ = id => document.getElementById(id);
 const startScreen = $('start-screen');
@@ -64,19 +85,19 @@ const levelIndicator = $('level-indicator');
 
 // === Utility: Generate random HSL color ===
 function randomHSL() {
-    const h = Math.floor(Math.random() * 360);
-    const s = 50 + Math.floor(Math.random() * 30); // 50-80%
-    const l = 40 + Math.floor(Math.random() * 20); // 40-60%
+    const h = Math.floor(random() * 360);
+    const s = 50 + Math.floor(random() * 30); // 50-80%
+    const l = 40 + Math.floor(random() * 20); // 40-60%
     return { h, s, l };
 }
 
 // === Utility: Create different color ===
 function getDifferentColor(base, diff) {
     // Shift hue by diff, randomly + or -
-    const direction = Math.random() > 0.5 ? 1 : -1;
+    const direction = random() > 0.5 ? 1 : -1;
     let newH = (base.h + diff * direction + 360) % 360;
     // Also slightly shift lightness for extra subtlety at high levels
-    let newL = base.l + (Math.random() > 0.5 ? 2 : -2);
+    let newL = base.l + (random() > 0.5 ? 2 : -2);
     newL = Math.max(25, Math.min(75, newL));
     return { h: newH, s: base.s, l: newL };
 }
@@ -154,7 +175,7 @@ function generateLevel() {
     const diffColor = getDifferentColor(baseColor, diff);
 
     // Pick random different tile
-    state.differentIndex = Math.floor(Math.random() * totalTiles);
+    state.differentIndex = Math.floor(random() * totalTiles);
 
     // Create tiles
     for (let i = 0; i < totalTiles; i++) {
@@ -270,12 +291,17 @@ function handleTimeout() {
     }
 }
 
+// Every wrong tap or timeout costs one life, so tries = correct taps + lives lost.
+function getAccuracy() {
+    return state.correctCount / Math.max(1, state.correctCount + MAX_LIVES - state.lives);
+}
+
 // === Calculate Sensitivity Score ===
 function calculateSensitivity() {
     // Score 0-100 based on level reached and correct answers
     const maxLevel = LEVELS.length;
     const levelPct = Math.min(state.level / maxLevel, 1);
-    const correctPct = state.correctCount / Math.max(state.level, 1);
+    const correctPct = getAccuracy();
 
     // Weighted: 70% level progress, 30% accuracy
     let sensitivity = Math.round(levelPct * 70 + correctPct * 30);
@@ -288,44 +314,44 @@ function getGradeData(score) {
     if (score >= 90) return {
         emoji: '\u{1F451}',
         titleKey: 'result.grade.legendary.title',
-        titleFb: 'Legendary Color Vision!',
+        titleFb: "Almost to the end!",
         descKey: 'result.grade.legendary.desc',
-        descFb: 'Your color sensitivity is at the top 1%! You can distinguish extremely subtle color differences that most people cannot see.'
+        descFb: "You spotted very small color differences."
     };
     if (score >= 75) return {
         emoji: '\u{1F31F}',
         titleKey: 'result.grade.excellent.title',
-        titleFb: 'Excellent Color Vision!',
+        titleFb: "Sharp eye!",
         descKey: 'result.grade.excellent.desc',
-        descFb: 'Your color perception is outstanding! You have a keen eye for color differences.'
+        descFb: "You kept finding the odd tile after the differences got small."
     };
     if (score >= 60) return {
         emoji: '\u{1F60E}',
         titleKey: 'result.grade.great.title',
-        titleFb: 'Great Color Vision!',
+        titleFb: "Well played!",
         descKey: 'result.grade.great.desc',
-        descFb: 'Above average color sensitivity. You can spot most color differences with ease.'
+        descFb: "You reached the hard boards."
     };
     if (score >= 40) return {
         emoji: '\u{1F440}',
         titleKey: 'result.grade.good.title',
-        titleFb: 'Good Color Vision',
+        titleFb: "Good start",
         descKey: 'result.grade.good.desc',
-        descFb: 'Your color perception is normal. You can distinguish common color differences well.'
+        descFb: "You got to where the differences begin to shrink."
     };
     if (score >= 20) return {
         emoji: '\u{1F9D0}',
         titleKey: 'result.grade.average.title',
-        titleFb: 'Average Color Vision',
+        titleFb: "Nearly there",
         descKey: 'result.grade.average.desc',
-        descFb: 'Your color sensitivity is average. Some subtle differences may be hard to spot.'
+        descFb: "One more round and you will get the hang of it."
     };
     return {
         emoji: '\u{1F50D}',
         titleKey: 'result.grade.developing.title',
-        titleFb: 'Developing Color Vision',
+        titleFb: "Try again?",
         descKey: 'result.grade.developing.desc',
-        descFb: 'Keep practicing! Color sensitivity can improve with training.'
+        descFb: "Turn up your screen brightness and take your time."
     };
 }
 
@@ -361,7 +387,7 @@ function endGame() {
     const gradeEl = $('result-grade');
     const gradeLines = [];
     if (sensitivity >= 75) {
-        gradeLines.push(_t('result.gradeDetail.top', 'You are in the top tier of color perception!'));
+        gradeLines.push(_t('result.gradeDetail.top', 'That is a high score!'));
     }
     gradeLines.push(
         _t('result.gradeDetail.level', 'You reached level') + ' ' + state.level + ' ' +
@@ -369,9 +395,11 @@ function endGame() {
     );
     gradeLines.push(
         _t('result.gradeDetail.accuracy', 'Accuracy') + ': ' +
-        Math.round((state.correctCount / Math.max(state.level, 1)) * 100) + '%'
+        Math.round(getAccuracy() * 100) + '%'
     );
     gradeEl.innerHTML = gradeLines.join('<br>');
+
+    showDuelMatch(sensitivity);
 
     // Next Step Funnel Bridge
     const nextStepCard = document.getElementById('next-step-card');
@@ -425,6 +453,71 @@ function animateNumber(el, start, end, duration) {
     requestAnimationFrame(update);
 }
 
+// === Friend Duel ===
+function getDuelUrl() {
+    const url = new URL('https://dopabrain.com/color-blindness/');
+    const lang = window.i18n && typeof i18n.getCurrentLanguage === 'function' ? i18n.getCurrentLanguage() : 'en';
+    if (lang !== 'en') url.searchParams.set('lang', lang);
+    url.searchParams.set('duel', calculateSensitivity() + '-' + boardSeed.toString(36));
+    url.searchParams.set('utm_source', 'share');
+    url.searchParams.set('utm_medium', 'friend');
+    url.searchParams.set('utm_campaign', 'color_duel');
+    return url.href;
+}
+
+function showDuelInvite() {
+    if (!DUEL) return;
+    $('duel-invite-score').textContent = DUEL.score;
+    $('duel-invite').hidden = false;
+    track('color_duel_open');
+}
+
+function showDuelMatch(score) {
+    if (!DUEL) return;
+    const outcome = score > DUEL.score ? 'win' : score === DUEL.score ? 'tie' : 'lose';
+    $('duel-you').textContent = score;
+    $('duel-friend').textContent = DUEL.score;
+    const text = $('duel-text');
+    text.dataset.i18n = 'duel.' + outcome;
+    text.textContent = _t('duel.' + outcome, '');
+    $('duel-match').hidden = false;
+    if (roundsPlayed === 1) track('color_duel_complete');
+}
+
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+    }
+}
+
+async function sendDuel() {
+    const url = getDuelUrl();
+    const text = _t('share.text', 'My color sensitivity score is') + ' ' + calculateSensitivity() + '/100. ' + _t('share.challenge', 'Can you beat me?');
+    if (navigator.share) {
+        try {
+            await navigator.share({ text, url });
+            track('share', { method: 'duel_native', content_type: 'color_blindness' });
+            return;
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;
+        }
+    }
+    await copyText(text + '\n' + url);
+    const btn = $('btn-duel');
+    btn.textContent = _t('share.copied', 'Copied!');
+    setTimeout(() => { btn.textContent = _t('duel.sendBtn', 'Send the challenge'); }, 2000);
+    track('share', { method: 'duel_copy', content_type: 'color_blindness' });
+}
+
 // === Share Functions ===
 function getShareUrl() {
     const currentLang = window.i18n && typeof i18n.getCurrentLanguage === 'function' ? i18n.getCurrentLanguage() : 'en';
@@ -456,8 +549,7 @@ async function copyURL() {
         try {
             await navigator.share({
                 title: document.title,
-                text: text,
-                url: url
+                text: text
             });
             if (typeof gtag === 'function') {
                 gtag('event', 'share', { method: 'web_share', content_type: 'color_blindness' });
@@ -500,6 +592,10 @@ async function copyURL() {
 
 // === Start Game ===
 function startGame() {
+    // The first round of a duel repeats the friend's boards; every later round is new.
+    boardSeed = DUEL && roundsPlayed === 0 ? DUEL.seed : Math.floor(Math.random() * 0x7fffffff);
+    random = seededRandom(boardSeed);
+    roundsPlayed++;
     state = {
         level: 0,
         score: 0,
@@ -687,6 +783,8 @@ async function init() {
     $('btn-retry').addEventListener('click', startGame);
     $('btn-twitter').addEventListener('click', shareTwitter);
     $('btn-copy').addEventListener('click', copyURL);
+    $('btn-duel').addEventListener('click', sendDuel);
+    showDuelInvite();
     $('theme-toggle').addEventListener('click', toggleTheme);
 
     // Hide loader

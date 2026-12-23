@@ -36,32 +36,32 @@
     "retry": "Nochmal",
     "grade": {
       "legendary": {
-        "title": "Legendäres Farbsehen!",
-        "desc": "exceptional!"
+        "title": "Fast bis zum Ende!",
+        "desc": "Du hast sehr kleine Farbunterschiede gefunden."
       },
       "excellent": {
-        "title": "Ausgezeichnetes Farbsehen!",
-        "desc": "Hervorragend!"
+        "title": "Scharfes Auge!",
+        "desc": "Du hast auch dann noch getroffen, als der Unterschied klein war."
       },
       "great": {
-        "title": "Großartiges Farbsehen!",
-        "desc": "Überdurchschnittlich."
+        "title": "Gut gespielt!",
+        "desc": "Du bist bis zu den schweren Feldern gekommen."
       },
       "good": {
-        "title": "Gutes Farbsehen",
-        "desc": "Normale Wahrnehmung."
+        "title": "Guter Anfang",
+        "desc": "Du bist bis dahin gekommen, wo der Unterschied kleiner wird."
       },
       "average": {
-        "title": "Durchschnittliches Farbsehen",
-        "desc": "Durchschnittlich."
+        "title": "Fast geschafft",
+        "desc": "Noch eine Runde und du hast den Dreh raus."
       },
       "developing": {
-        "title": "Sich entwickelnd",
-        "desc": "Weiter üben!"
+        "title": "Noch einmal?",
+        "desc": "Stell den Bildschirm heller und lass dir Zeit."
       }
     },
     "gradeDetail": {
-      "top": "Sie sind an der Spitze!",
+      "top": "Das ist eine hohe Punktzahl!",
       "level": "Erreichtes Level",
       "outOf": "von",
       "accuracy": "Genauigkeit"
@@ -133,5 +133,18 @@
     "book2Desc": "Josef Albers • Klassische Sehübungen zu Farbkontrast und relativer Wahrnehmung.",
     "readPill": "Buch ansehen ↗",
     "disclosure": "Ausgewählte Fachliteratur zur Farbwahrnehmung. Regionale Store-Links."
+  },
+  "duel": {
+    "inviteTitle": "Du wurdest herausgefordert",
+    "inviteText": "Deine erste Runde hat dieselben Farbfelder wie die Runde, gegen die du antrittst.",
+    "matchTitle": "Deine Punkte im Vergleich",
+    "you": "Du",
+    "friend": "Gegenseite",
+    "win": "Gewonnen! Schick die Herausforderung zurück.",
+    "tie": "Gleichstand. Wer zieht davon?",
+    "lose": "Du liegst zurück. Die nächste Runde bringt neue Felder.",
+    "sendTitle": "Jemanden herausfordern",
+    "sendText": "Die andere Person sieht deine Punkte und startet mit denselben Farbfeldern.",
+    "sendBtn": "Herausforderung senden"
   }
 }
