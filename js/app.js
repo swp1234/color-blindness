@@ -382,7 +382,7 @@ function endGame() {
         const nextCta = document.getElementById('next-step-cta');
         if (isHigh) {
             if (nextTitle) nextTitle.textContent = _t('nextStep.highTitle', 'Explore Sensory & Environmental Sensitivity');
-            if (nextDesc) nextDesc.textContent = _t('nextStep.highDesc', 'High chromatic discrimination often correlates with deeper sensory processing. See where you fall on the HSP sensory sensitivity scale.');
+            if (nextDesc) nextDesc.textContent = _t('nextStep.highDesc', 'See where you fall on the HSP sensory sensitivity scale.');
             if (nextCta) {
                 nextCta.textContent = _t('nextStep.highCta', 'Take HSP Test →');
                 nextCta.href = '/hsp-test/';

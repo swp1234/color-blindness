@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-blindness-v7-hud-clear';
+const CACHE_NAME = 'color-blindness-v8-hud-clear';
 const ASSETS = [
   './',
   'index.html',
