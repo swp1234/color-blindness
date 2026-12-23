@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-blindness-v9-brain-theme';
+const CACHE_NAME = 'color-blindness-v10-brain-theme';
 const ASSETS = [
   './',
   'index.html',

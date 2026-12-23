@@ -454,9 +454,9 @@ body {
     font-size: 16px; font-weight: 700;
     color: var(--text); margin-bottom: 12px;
 }
-.share-buttons { display: flex; gap: 12px; }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-share {
-    flex: 1; padding: 12px 16px;
+    flex: 1 1 140px; min-width: 0; max-width: 100%; padding: 12px 16px;
     border: none; border-radius: 12px;
     font-size: 14px; font-weight: 600;
     cursor: pointer; min-height: 44px;
